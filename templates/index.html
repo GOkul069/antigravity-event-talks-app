@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Hub</title>
+    <!-- Google Fonts: Outfit and Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Background Decorators -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+                <div>
+                    <h1>BigQuery Release Hub</h1>
+                    <p class="subtitle">Real-time updates, features, and fixes from the BigQuery team</p>
+                </div>
+            </div>
+            
+            <div class="controls-area">
+                <!-- Search Box -->
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Search updates...">
+                    <button id="clearSearch" class="clear-search-btn" style="display: none;">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                
+                <!-- Refresh Button -->
+                <button id="refreshBtn" class="btn btn-primary">
+                    <i class="fa-solid fa-arrows-rotate refresh-icon" id="spinnerIcon"></i>
+                    <span>Refresh</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats and Category Filters -->
+        <section class="filter-section">
+            <div class="filter-group">
+                <button class="filter-btn active" data-type="all">
+                    <span class="dot"></span> All Updates
+                    <span class="count" id="count-all">0</span>
+                </button>
+                <button class="filter-btn" data-type="feature">
+                    <span class="dot dot-feature"></span> Features
+                    <span class="count" id="count-feature">0</span>
+                </button>
+                <button class="filter-btn" data-type="change">
+                    <span class="dot dot-change"></span> Changes
+                    <span class="count" id="count-change">0</span>
+                </button>
+                <button class="filter-btn" data-type="issue">
+                    <span class="dot dot-issue"></span> Issues
+                    <span class="count" id="count-issue">0</span>
+                </button>
+                <button class="filter-btn" data-type="breaking">
+                    <span class="dot dot-breaking"></span> Breaking
+                    <span class="count" id="count-breaking">0</span>
+                </button>
+                <button class="filter-btn" data-type="announcement">
+                    <span class="dot dot-announcement"></span> Announcements
+                    <span class="count" id="count-announcement">0</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Status / Messages Area -->
+        <div id="statusMessage" class="status-message" style="display: none;">
+            <i class="fa-solid fa-circle-info"></i>
+            <span id="statusText">Loading release notes...</span>
+        </div>
+
+        <!-- Main Grid / List -->
+        <main class="feed-content">
+            <!-- Loading Skeleton (Shimmer Effect) -->
+            <div id="loadingSkeleton" class="skeleton-container">
+                <div class="skeleton-card">
+                    <div class="skeleton-header"></div>
+                    <div class="skeleton-body"></div>
+                    <div class="skeleton-footer"></div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton-header"></div>
+                    <div class="skeleton-body"></div>
+                    <div class="skeleton-footer"></div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton-header"></div>
+                    <div class="skeleton-body"></div>
+                    <div class="skeleton-footer"></div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <i class="fa-solid fa-ghost empty-icon"></i>
+                <h3>No updates found</h3>
+                <p>Try searching for a different keyword or check your internet connection.</p>
+            </div>
+
+            <!-- Updates Container -->
+            <div id="updatesTimeline" class="updates-timeline">
+                <!-- Grouped updates will be injected here -->
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>BigQuery Release Hub &copy; 2026. Data fetched from Google Cloud Platform Feed.</p>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-check-circle toast-icon"></i>
+        <span id="toastMessage">Link copied to clipboard!</span>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top-btn" title="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
